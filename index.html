@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!--
+  3D Benchmarks for Molecular Machine Learning
+  Data library collected by Guo-Wei Wei's group.
+  All datasets are distributed as a single ZIP archive on UGA OpenScholar.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Benchmarks for Molecular Machine Learning | Wei Lab Data Library</title>
+  <meta name="description" content="3D benchmark datasets for molecular machine learning collected by Guo-Wei Wei's group at the University of Georgia. All datasets are available in a single ZIP archive.">
+  <style>
+    :root {
+      --red: #BA0C2F;        /* UGA Bulldog Red */
+      --red-bright: #E4002B; /* UGA Glory Red */
+      --teal: #004E60;       /* UGA Olympic */
+      --ink: #1d2327;
+      --muted: #5b6670;
+      --line: #dde1e5;
+      --soft: #F6F7F8;       /* UGA Light Neutral */
+      --tint: #fbeef1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    a { color: var(--red); text-decoration: none; }
+    a:hover { color: var(--red-bright); text-decoration: underline; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header.top { border-top: 6px solid var(--red); padding: 40px 0 8px; }
+    .crumb { font-size: 14px; color: var(--muted); margin: 0 0 18px; letter-spacing: 0.02em; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      color: var(--red);
+      letter-spacing: -0.01em;
+    }
+    .lead { margin: 0; max-width: 760px; font-size: 18px; color: var(--muted); }
+
+    /* Download panel */
+    .download {
+      margin: 32px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 32px;
+      padding: 24px 28px;
+      background: var(--tint);
+      border-left: 6px solid var(--red);
+      border-radius: 6px;
+    }
+    .download h2 { margin: 0 0 4px; font-size: 22px; color: var(--ink); }
+    .download p { margin: 0; color: var(--muted); max-width: 640px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      font-size: 17px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background .15s ease;
+    }
+    .btn:hover { background: var(--red-bright); color: #fff; text-decoration: none; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+
+    /* Sections */
+    section { margin-top: 44px; }
+    h2.section {
+      margin: 0 0 16px;
+      font-size: 24px;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    /* Table */
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+    table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 15px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px 10px;
+      vertical-align: bottom;
+    }
+    tbody { border-top: 1px solid var(--line); }
+    tbody:nth-of-type(even) { background: var(--soft); }
+    td { padding: 12px 10px; vertical-align: top; text-align: center; }
+    td.desc { text-align: left; }
+    td.name { font-weight: 600; text-align: left; }
+    td.sub { text-align: left; color: var(--teal); font-weight: 600; }
+    td.list > details, td.list > ol { display: inline-block; text-align: left; }
+    tbody tr + tr td { border-top: 1px dashed var(--line); }
+    td[rowspan] { border-top: none !important; }
+    ol { margin: 0; padding-left: 1.6em; font-size: 14px; }
+    ol li { padding: 1px 0; }
+    details summary {
+      cursor: pointer;
+      color: var(--red);
+      font-weight: 600;
+      list-style-position: outside;
+    }
+    details[open] summary { margin-bottom: 6px; }
+    .refs a { white-space: nowrap; }
+
+    .notes { margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .notes p { margin: 4px 0; }
+
+    /* References */
+    .reflist p { margin: 0 0 12px; padding: 6px 10px; border-radius: 4px; }
+    .reflist p:target { background: var(--tint); }
+    .reflist .num { font-weight: 600; color: var(--red); margin-right: 4px; }
+
+    footer {
+      margin-top: 56px;
+      padding: 22px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      header.top { padding-top: 28px; }
+      .download { padding: 20px; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="crumb">Guo-Wei Wei's Group &middot; University of Georgia</p>
+    <h1>3D Benchmarks for Molecular Machine Learning</h1>
+    <p class="lead">A data library of 3D molecular datasets for chemical, biophysical, and biological information, collected by Guo-Wei Wei's group. 3D coordinates are provided for every dataset.</p>
+
+    <div class="download">
+      <div>
+        <h2>Download all datasets</h2>
+        <p>Every dataset listed on this page is included in a single ZIP archive hosted on UGA OpenScholar.</p>
+      </div>
+      <a class="btn" href="https://openscholar.uga.edu/record/28516?v=zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download ZIP
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2 class="section">Datasets</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th colspan="2" style="width:13%">Dataset</th>
+            <th style="width:33%">Description</th>
+            <th style="width:21%"># Compounds</th>
+            <th style="width:6%"># Tasks</th>
+            <th style="width:10%">Recommended Metric*</th>
+            <th style="width:9%">Task Type</th>
+            <th style="width:8%">Reference</th>
+          </tr>
+        </thead>
+
+        <!-- logP -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">logP</td>
+            <td class="desc">Partition coefficient datasets, including training set (8199 compounds), Food and Drug Administration (FDA) set, Star, and Nonstar set. SMILES and 3D coordinates are provided.</td>
+            <td>8199 (train)<br>406 (test-FDA)<br>223 (test-Star)<br>43 (test-Nonstar)</td>
+            <td>3</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref1">1</a>, <a href="#ref3">3</a></td>
+          </tr>
+        </tbody>
+
+        <!-- logS -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2" rowspan="2">logS</td>
+            <td class="desc">A diverse dataset of 1708 molecules. 3D coordinates are provided.</td>
+            <td>1708</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref1">1</a></td>
+          </tr>
+          <tr>
+            <td class="desc">Small aqueous solubility datasets. 3D coordinates are provided.</td>
+            <td>1290 (train)<br>21 (test-1)<br>120 (test-2)</td>
+            <td>2</td>
+            <td>R</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref1">1</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Quantitative toxicity -->
+        <tbody>
+          <tr>
+            <td class="name" rowspan="4">Quantitative toxicity</td>
+            <td class="sub">LD50</td>
+            <td class="desc">The oral rat LD50 dataset (LD50). SMILES and 3D coordinates are provided.</td>
+            <td>5931 (train)<br>1482 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+          <tr>
+            <td class="sub">IGC50</td>
+            <td class="desc">Tetrahymena pyriformis IGC50 dataset (IGC50). SMILES and 3D coordinates are provided.</td>
+            <td>1434 (train)<br>358 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+          <tr>
+            <td class="sub">LC50</td>
+            <td class="desc">96 h fathead minnow LC50 dataset. SMILES and 3D coordinates are provided.</td>
+            <td>659 (train)<br>164 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+          <tr>
+            <td class="sub">LC50DM</td>
+            <td class="desc">Daphnia magna LC50 dataset (LC50DM). SMILES and 3D coordinates are provided.</td>
+            <td>283 (train)<br>70 (test)</td>
+            <td>1</td>
+            <td>R<sup>2</sup></td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref2">2</a>, <a href="#ref3">3</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Qualitative toxicity / Tox21 -->
+        <tbody>
+          <tr>
+            <td class="name">Qualitative toxicity</td>
+            <td class="sub">Tox21</td>
+            <td class="desc">The Tox21 Data Challenge 2014 is designed to help scientists understand the potential of the chemicals and compounds being tested through the Toxicology in the 21st Century initiative to disrupt biological pathways in ways that may result in toxic effects. It includes 12 datasets. Official website: <a href="https://tripod.nih.gov/tox21/challenge/">tripod.nih.gov/tox21/challenge</a></td>
+            <td class="list">
+              <details>
+                <summary>12 datasets</summary>
+                <ol>
+                  <li>NR-AhR: 8162 (train), 609 (test)</li>
+                  <li>NR-AR: 9353 (train), 585 (test)</li>
+                  <li>NR-AR-LBD: 8591 (train), 581 (test)</li>
+                  <li>NR-Aromatase: 7220 (train), 527 (test)</li>
+                  <li>NR-ER: 7689 (train), 515 (test)</li>
+                  <li>NR-ER-LBD: 8743 (train), 599 (test)</li>
+                  <li>NR-ppar-gamma: 8176 (train), 604 (test)</li>
+                  <li>SR-ARE: 7163 (train), 554 (test)</li>
+                  <li>SR-ATAD5: 9085 (train), 621 (test)</li>
+                  <li>SR-HSE: 8144 (train), 609 (test)</li>
+                  <li>SR-MMP: 7314 (train), 542 (test)</li>
+                  <li>SR-p53: 8626 (train), 615 (test)</li>
+                </ol>
+              </details>
+            </td>
+            <td>12</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref4">4</a></td>
+          </tr>
+        </tbody>
+
+        <!-- FreeSolv -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">FreeSolv</td>
+            <td class="desc">Solvation free energy (FreeSolv). SMILES and 3D coordinates are provided.</td>
+            <td>642</td>
+            <td>1</td>
+            <td>RMSE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref3">3</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Lipophilicity -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Lipophilicity</td>
+            <td class="desc">SMILES and 3D coordinates are provided.</td>
+            <td>4200</td>
+            <td>1</td>
+            <td>RMSE</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref3">3</a></td>
+          </tr>
+        </tbody>
+
+        <!-- BBBP -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">BBBP</td>
+            <td class="desc">Blood–brain barrier penetration (BBBP). SMILES and 3D coordinates are provided.</td>
+            <td>2039</td>
+            <td>1</td>
+            <td>ROC-AUC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref3">3</a></td>
+          </tr>
+        </tbody>
+
+        <!-- Drug addiction related -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2">Drug_addiction_related</td>
+            <td class="desc">Receptors related to opioid or cocaine addiction. SMILES and 3D coordinates are provided.</td>
+            <td class="list">
+              <details>
+                <summary>11 datasets</summary>
+                <ol>
+                  <li>mu: 3010</li>
+                  <li>5HT2A: 2787</li>
+                  <li>5HT2C: 1723</li>
+                  <li>5HT6: 2373</li>
+                  <li>D2: 3720</li>
+                  <li>NMDA: 246</li>
+                  <li>NOP: 431</li>
+                  <li>catB: 1183</li>
+                  <li>catL: 905</li>
+                  <li>delta: 2679</li>
+                  <li>kappa: 2409</li>
+                </ol>
+              </details>
+            </td>
+            <td>11</td>
+            <td>ROC-AUC, MCC</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref4">4</a></td>
+          </tr>
+        </tbody>
+
+        <!-- DAT -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2" rowspan="2">DAT</td>
+            <td class="desc" rowspan="2">In the DAT data set, the majority of the data points are of human DAT (hDAT) and rat DAT (rDAT). The all-DAT data set includes hDAT, rDAT, and a few other species. The filters were developed to sort the data based on how they were acquired, that is, from either radioligand binding assays ("binding") or inhibition of dopamine uptake ("uptake"). SMILES and 3D coordinates are provided.</td>
+            <td class="list">
+              <ol>
+                <li>all-DAT_binding: 887</li>
+                <li>all-DAT_uptake: 219</li>
+                <li>hDAT_binding: 503</li>
+                <li>hDAT_uptake: 45</li>
+                <li>rDAT_binding: 424</li>
+                <li>rDAT_uptake: 177</li>
+              </ol>
+            </td>
+            <td>6</td>
+            <td>ROC-AUC, MCC, Accuracy, Sensitivity, Specificity, F1 score</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref4">4</a></td>
+          </tr>
+          <tr>
+            <td class="list">
+              <ol>
+                <li>all-DAT_binding: 1189</li>
+                <li>all-DAT_uptake: 350</li>
+                <li>hDAT_binding: 684</li>
+                <li>hDAT_uptake: 126</li>
+                <li>rDAT_binding: 541</li>
+                <li>rDAT_uptake: 229</li>
+              </ol>
+            </td>
+            <td>6</td>
+            <td>R<sup>2</sup>, RMSE, D</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref4">4</a></td>
+          </tr>
+        </tbody>
+
+        <!-- hERG -->
+        <tbody>
+          <tr>
+            <td class="name" colspan="2" rowspan="2">hERG</td>
+            <td class="desc" rowspan="2">The human ether-a-go-go (hERG) potassium channel. The filters were developed to sort the data based on how they were acquired, that is, from either patch-clamp electrophysiology ("clamp") or radioligand binding assays ("binding"). SMILES and 3D coordinates are provided.</td>
+            <td class="list">
+              <ol>
+                <li>hERG_binding: 1137</li>
+                <li>hERG_clamp: 783</li>
+              </ol>
+            </td>
+            <td>2</td>
+            <td>ROC-AUC, MCC, Accuracy, Sensitivity, Specificity, F1 score</td>
+            <td>Classification</td>
+            <td class="refs"><a href="#ref4">4</a></td>
+          </tr>
+          <tr>
+            <td class="list">
+              <ol>
+                <li>hERG_binding: 2043</li>
+                <li>hERG_clamp: 1405</li>
+              </ol>
+            </td>
+            <td>2</td>
+            <td>R<sup>2</sup>, RMSE, D</td>
+            <td>Regression</td>
+            <td class="refs"><a href="#ref4">4</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <p>* Metrics: R – Pearson correlation coefficient; R<sup>2</sup> – squared Pearson correlation coefficient; RMSE – root mean square error; MAE – mean absolute error; ROC-AUC – area under the receiver operating characteristic curve; MCC – Matthews correlation coefficient.</p>
+      <p>Note: Each dataset contains a README file, which gives the source or reference of the data.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section">References</h2>
+    <div class="reflist">
+      <p id="ref1"><span class="num">[1]</span> Wu, Kedi, Zhixiong Zhao, Renxiao Wang, and Guo-Wei Wei. "TopP-S: Persistent homology-based multi-task deep neural networks for simultaneous predictions of partition coefficient and aqueous solubility." Journal of Computational Chemistry 39, no. 20 (2018): 1444–1454. <a href="https://users.math.msu.edu/users/weig/paper/p223.pdf">PDF</a></p>
+      <p id="ref2"><span class="num">[2]</span> Wu, Kedi, and Guo-Wei Wei. "Quantitative toxicity prediction using topology based multitask deep neural networks." Journal of Chemical Information and Modeling 58, no. 2 (2018): 520–531. <a href="https://users.math.msu.edu/users/weig/paper/p222.pdf">PDF</a></p>
+      <p id="ref3"><span class="num">[3]</span> Chen, Dong, Kaifu Gao, Duc Nguyen, Xin Chen, Yi Jiang, Guowei Wei, and Feng Pan. "Algebraic graph-assisted bidirectional transformers for molecular prediction." (2021). <a href="https://assets.researchsquare.com/files/rs-152856/v1_stamped.pdf">PDF</a></p>
+      <p id="ref4"><span class="num">[4]</span> Jiang, Jian, Rui Wang, and Guo-Wei Wei. "GGL-Tox: Geometric graph learning for toxicity prediction." Journal of Chemical Information and Modeling (2021). <a href="https://users.math.msu.edu/users/weig/paper/p261.pdf">PDF</a></p>
+      <p id="ref5"><span class="num">[5]</span> Bozheng Dou, Zailiang Zhu, Yucang Cao, Jian Jiang, Yueying Zhu, Dong Chen, Hongsong Feng, Jie Liu, Bengong Zhang, Tianshou Zhou, and Guo-Wei Wei. "TIDAL: Topology-inferred drug addiction learning." Submitted to Nature Communications, in process, 2022.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Data library collected by Guo-Wei Wei's group, University of Georgia.
+  </div>
+</footer>
+</body>
+</html>
